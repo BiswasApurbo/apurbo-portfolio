@@ -11,7 +11,15 @@ import {
   SiGooglecolab,
   SiNumpy,
   SiPandas,
+  SiMediapipe,
+  SiCplusplus,
+  SiGithub,
+  SiLatex,
+  SiJupyter,
 } from "react-icons/si";
+import { FaDatabase, FaJava, FaRegLightbulb } from "react-icons/fa";
+import { TbBrandCSharp } from "react-icons/tb";
+import { VscVscode } from "react-icons/vsc";
 
 export default function SkillsPage() {
   return (
@@ -40,6 +48,8 @@ export default function SkillsPage() {
           <Skill icon={<SiPython />} label="CNN" />
           <Skill icon={<SiPython />} label="Transfer Learning" />
           <Skill icon={<SiPython />} label="Time-Series Forecasting" />
+          <Skill icon={<SiMediapipe />} label="MediaPipe" />
+          <Skill icon={<FaRegLightbulb />} label="Explainable AI" />
         </Section>
 
         {/* ================= AI DOMAINS ================= */}
@@ -59,6 +69,14 @@ export default function SkillsPage() {
           <Skill icon={<SiOpencv />} label="OpenCV" />
           <Skill icon={<SiGit />} label="Git" />
           <Skill icon={<SiGooglecolab />} label="Google Colab" />
+          <Skill icon={<SiCplusplus />} label="C++" />
+          <Skill icon={<FaJava />} label="Java" />
+          <Skill icon={<TbBrandCSharp />} label="C#" />
+          <Skill icon={<FaDatabase />} label="SQL" />
+          <Skill icon={<SiGithub />} label="GitHub" />
+          <Skill icon={<SiLatex />} label="LaTeX" />
+          <Skill icon={<SiJupyter />} label="Jupyter Notebook" />
+          <Skill icon={<VscVscode />} label="VS Code" />
         </Section>
 
       </div>
@@ -84,7 +102,7 @@ function Section({
         {title}
       </h3>
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-5">
         {children}
       </div>
     </motion.div>

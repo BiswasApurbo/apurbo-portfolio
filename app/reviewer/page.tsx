@@ -58,6 +58,19 @@ export default function ReviewerPage() {
                 Acknowledged reviewer
               </div>
             )}
+
+            {reviewer.record && (
+              <motion.a
+                href={reviewer.record.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ y: -2 }}
+                className="flex w-fit items-center gap-2 mt-3 text-sm font-medium text-slate-700 hover:text-black transition"
+              >
+                {reviewer.record.label}
+                <ExternalLink size={14} className="shrink-0" />
+              </motion.a>
+            )}
           </motion.div>
         ))}
       </div>
