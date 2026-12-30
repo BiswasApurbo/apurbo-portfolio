@@ -40,9 +40,9 @@ export default function SiteNav() {
   return (
     <>
       <header
-        className={`fixed top-0 right-0 w-full md:w-[calc(100%-max(28%,340px))] px-6 md:px-8 lg:px-10 xl:px-16 py-6 md:py-8 flex justify-end items-center text-sm font-medium transition-transform duration-300 z-50 ${
-          showNav ? "translate-y-0" : "-translate-y-full"
-        }`}
+        className={`fixed top-0 right-0 w-full md:w-[calc(100%-max(28%,340px))] px-6 md:px-8 lg:px-10 xl:px-16 py-6 md:py-8 flex justify-end items-center text-sm font-medium transition duration-300 z-50 ${
+          showNav || mobileOpen ? "translate-y-0" : "-translate-y-full"
+        } ${lastScrollY > 0 ? "bg-white shadow-sm" : ""}`}
       >
         {/* DESKTOP NAV */}
         <div className="hidden md:flex max-w-full flex-wrap justify-end gap-x-4 gap-y-2 lg:gap-x-5">
@@ -62,18 +62,19 @@ export default function SiteNav() {
 
       {mobileOpen && (
         <div className="md:hidden fixed top-16 left-0 w-full bg-white border-t border-slate-200 shadow-md flex flex-col px-6 py-4 gap-4 text-sm z-40">
-          <NavLinks />
+          <NavLinks onNavigate={() => setMobileOpen(false)} />
         </div>
       )}
     </>
   );
 }
 
-function NavLinks() {
+function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   return navLinks.map(({ href, label }) => (
     <Link
       key={href}
       href={href}
+      onClick={onNavigate}
       className="text-slate-700 hover:text-black transition duration-200"
     >
       {label}
