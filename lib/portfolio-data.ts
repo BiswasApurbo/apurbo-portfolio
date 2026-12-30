@@ -167,6 +167,7 @@ export const projects: Project[] = [
   {
     title: "BrainTumorAI V1",
     slug: "brain-tumor-ai",
+    img: "/projects/brain-tumor-ai/ss1.webp",
     domain: "Medical Imaging",
     year: "2026",
     summary: "AI-based brain-tumour segmentation platform for MRI.",

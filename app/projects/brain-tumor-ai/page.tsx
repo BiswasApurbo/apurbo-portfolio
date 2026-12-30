@@ -99,8 +99,11 @@ export default function BrainTumorAIPage() {
         className="mb-14"
       >
         <div className="rounded-xl overflow-hidden shadow-sm border border-slate-200">
-          <ProjectImage project={project} className="w-full h-64 object-cover" />
+          <ProjectImage project={project} className="w-full object-cover" />
         </div>
+        <p className="mt-3 text-xs text-slate-500">
+          Illustration of the 2D-to-3D workflow, not output from the platform.
+        </p>
       </motion.section>
 
       {/* ===== REPOSITORY ===== */}
