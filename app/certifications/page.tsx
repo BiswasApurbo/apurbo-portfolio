@@ -45,8 +45,15 @@ export default function CertificationsPage() {
 
         <ImageCertificate
           title="ECCT 2026 Certificate of Appreciation"
-          subtitle="International Conference on Electrical, Computer and Communication Technologies"
+          subtitle="Biomedical LLM Hallucination Detection via Classifier-Conditioned Factuality Classification"
           image="/certifications/ecct.webp"
+          onClick={setSelectedImage}
+        />
+
+        <ImageCertificate
+          title="ECCT 2026 Certificate of Appreciation"
+          subtitle="Few-Shot Multimodal Instruction Tuning for Vision-Language Models"
+          image="/certifications/ecct-few-shot.webp"
           onClick={setSelectedImage}
         />
 
