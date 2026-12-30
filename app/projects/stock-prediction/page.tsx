@@ -118,6 +118,7 @@ export default function StockPredictionPage() {
           <motion.a
             href="https://www.linkedin.com/posts/apurbo-biswas23_pdf-and-graphs-activity-7334080464208412673-nKj1"
             target="_blank"
+            rel="noopener noreferrer"
             whileHover={{ y: -2 }}
             className="inline-flex items-center gap-3 px-5 py-3 rounded-lg border border-slate-300 hover:border-black transition group"
           >
@@ -139,8 +140,9 @@ export default function StockPredictionPage() {
 
           {/* GitHub */}
           <motion.a
-            href="https://github.com/BiswasApurbo/FUTURE_ML_02"
+            href="https://github.com/BiswasApurbo/FURURE_ML_02"
             target="_blank"
+            rel="noopener noreferrer"
             whileHover={{ y: -2 }}
             className="inline-flex items-center gap-3 px-5 py-3 rounded-lg border border-slate-300 hover:border-black transition group"
           >
