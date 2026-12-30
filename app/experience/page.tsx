@@ -14,7 +14,7 @@ const experience = [
     dates: "May 2026 – August 2026",
   },
   {
-    role: "Research Intern",
+    role: "ML Intern",
     organisation: "DataKothon Research Lab",
     dates: "June 2025 – August 2025",
   },

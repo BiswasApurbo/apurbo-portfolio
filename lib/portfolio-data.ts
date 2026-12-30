@@ -240,7 +240,7 @@ export const reviewers: Reviewer[] = [
     detail:
       "Assessed novelty, technical rigor, experimental validation, and reproducibility of AI-driven research.",
     href: "https://drive.google.com/drive/folders/16DryrTHQdm_0CUdq2gAPynleDBPF6XUF?usp=drive_link",
-    record: { label: "18 reviews recorded on ORCID", href: orcidUrl },
+    record: { label: "Reviews recorded on ORCID", href: orcidUrl },
   },
   {
     name: "PLOS ONE",

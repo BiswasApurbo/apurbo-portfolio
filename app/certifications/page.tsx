@@ -30,7 +30,7 @@ export default function CertificationsPage() {
         />
 
         <ImageCertificate
-          title="Research Internship (3 Months)"
+          title="Machine Learning Internship (3 Months)"
           subtitle="DataKothon Research Lab"
           image="/certifications/datakothon.webp"
           onClick={setSelectedImage}
