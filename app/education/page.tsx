@@ -36,7 +36,7 @@ export default function EducationPage() {
           </p>
 
           <p className="text-sm text-black font-medium mt-1">
-            2023 – Present | CGPA: 3.87
+            January 2023 – August 2026 | CGPA: 3.87 / 4.00
           </p>
         </motion.div>
 

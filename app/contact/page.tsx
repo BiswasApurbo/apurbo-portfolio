@@ -59,8 +59,9 @@ export default function ContactPage() {
         </p>
 
         <p>
-          I am currently seeking research and industry internships where I can
-          contribute meaningfully and continue developing as a researcher.
+          I am currently seeking fully funded, thesis-based Master&apos;s
+          opportunities in Computer Science, AI and Machine Learning, and I
+          welcome contact from prospective supervisors.
         </p>
 
         <p className="text-sm text-slate-500">
@@ -141,7 +142,7 @@ export default function ContactPage() {
           <input
             type="text"
             name="subject"
-            placeholder="Subject (e.g., Research Collaboration / Internship Inquiry)"
+            placeholder="Subject (e.g., Master's Supervision / Research Collaboration)"
             required
             className="w-full border border-slate-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-1 focus:ring-black transition"
           />
