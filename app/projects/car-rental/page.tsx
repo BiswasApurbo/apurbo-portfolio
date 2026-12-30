@@ -152,6 +152,7 @@ export default function CarRentalPage() {
         <motion.a
           href="https://github.com/BiswasApurbo/car_rental_system-wt_project"
           target="_blank"
+          rel="noopener noreferrer"
           whileHover={{ y: -2 }}
           className="inline-flex items-center gap-3 px-5 py-3 rounded-lg border border-slate-300 hover:border-black transition group"
         >

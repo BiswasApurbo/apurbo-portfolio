@@ -198,6 +198,7 @@ function TextCertificate({
       <a
         href={link}
         target="_blank"
+        rel="noopener noreferrer"
         className="inline-block mt-4 text-sm text-blue-600 hover:underline"
       >
         View Certificate →
