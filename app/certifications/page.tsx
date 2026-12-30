@@ -23,6 +23,20 @@ export default function CertificationsPage() {
       <div className="space-y-20">
 
         <ImageCertificate
+          title="ICIEV 2026 Certificate of Presentation"
+          subtitle="Beyond Object Size: A Controlled Study of Shape Representation Learnability in Instance Segmentation"
+          image="/certifications/iciev-shape.webp"
+          onClick={setSelectedImage}
+        />
+
+        <ImageCertificate
+          title="ICIEV 2026 Certificate of Presentation"
+          subtitle="From Laboratory to Field: Improving Rice Disease Diagnosis with Attention-Consistent Vision Transformers"
+          image="/certifications/iciev-rice.webp"
+          onClick={setSelectedImage}
+        />
+
+        <ImageCertificate
           title="ICEFronT 2026 Certificate of Participation"
           subtitle="International Conference on Engineering and Frontier Technologies"
           image="/certifications/icefront.webp"
@@ -30,7 +44,7 @@ export default function CertificationsPage() {
         />
 
         <ImageCertificate
-          title="ECCT 2026 Conference Presenter"
+          title="ECCT 2026 Certificate of Appreciation"
           subtitle="International Conference on Electrical, Computer and Communication Technologies"
           image="/certifications/ecct.webp"
           onClick={setSelectedImage}
