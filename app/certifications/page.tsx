@@ -23,6 +23,13 @@ export default function CertificationsPage() {
       <div className="space-y-20">
 
         <ImageCertificate
+          title="ICEFronT 2026 Certificate of Participation"
+          subtitle="International Conference on Engineering and Frontier Technologies"
+          image="/certifications/icefront.webp"
+          onClick={setSelectedImage}
+        />
+
+        <ImageCertificate
           title="WIECON-ECE Conference Presenter"
           subtitle="IEEE International Conference"
           image="/certifications/wiecon.webp"
