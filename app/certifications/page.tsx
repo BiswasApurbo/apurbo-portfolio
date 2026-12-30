@@ -58,6 +58,20 @@ export default function CertificationsPage() {
         />
 
         <ImageCertificate
+          title="ECCT 2026 Certificate of Appreciation"
+          subtitle="End-to-End Deep Learning Framework for Kidney MRI Segmentation and Explainable CKD Detection Using Transfer Learning"
+          image="/certifications/ecct-kidney.webp"
+          onClick={setSelectedImage}
+        />
+
+        <ImageCertificate
+          title="ECCT 2026 Certificate of Appreciation"
+          subtitle="Industry 5.0-Driven Deep Learning Framework for Long-Term Global CO₂ Emission Forecasting"
+          image="/certifications/ecct-co2.webp"
+          onClick={setSelectedImage}
+        />
+
+        <ImageCertificate
           title="WIECON-ECE Conference Presenter"
           subtitle="IEEE International Conference"
           image="/certifications/wiecon.webp"
