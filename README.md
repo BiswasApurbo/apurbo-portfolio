@@ -12,9 +12,10 @@ Personal portfolio website of **Apurbo Biswas** — Machine Learning & Deep Lear
 ```bash
 npm install
 npm run dev
+```
 
 Open http://localhost:3000
 
-🌐 Live Site
+## 🌐 Live Site
 
-(Coming soon)
+https://www.apurbobiswas.online
