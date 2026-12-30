@@ -72,6 +72,20 @@ export default function CertificationsPage() {
         />
 
         <ImageCertificate
+          title="NeuroFlight Lab Certificate of Participation"
+          subtitle="Seminar: AI Awareness: Opportunities, Risks, and Responsibility"
+          image="/certifications/neuroflight.webp"
+          onClick={setSelectedImage}
+        />
+
+        <ImageCertificate
+          title="IEEE QPAIN 2026 Certificate of Presentation"
+          subtitle="A Hybrid Deep Learning Framework for Real-Time Traffic Risk Prediction and Safety Enforcement"
+          image="/certifications/qpain.webp"
+          onClick={setSelectedImage}
+        />
+
+        <ImageCertificate
           title="WIECON-ECE Conference Presenter"
           subtitle="IEEE International Conference"
           image="/certifications/wiecon.webp"
