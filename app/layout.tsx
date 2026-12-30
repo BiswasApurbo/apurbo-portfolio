@@ -1,38 +1,64 @@
-"use client";
-
+import type { Metadata } from "next";
 import "./globals.css";
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import { Github, Linkedin, Facebook, Instagram, Mail, Menu, X, GraduationCap } from "lucide-react";
+import { Github, Linkedin, Facebook, Instagram, Mail, GraduationCap } from "lucide-react";
+import { SiOrcid } from "react-icons/si";
+import SiteNav from "@/components/site-nav";
+import { orcidUrl, siteStats } from "@/lib/portfolio-data";
+
+const title = "Apurbo Biswas | ML Engineer and Medical Imaging Researcher";
+const description =
+  "Portfolio of Apurbo Biswas, ML Engineer and Computer Science graduate working on machine learning for medical imaging, computer vision and language.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.apurbobiswas.online"),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    images: ["/profile.jpeg"],
+  },
+};
+
+const intro =
+  "ML Engineer and Computer Science graduate working on machine learning for medical imaging, computer vision and language. Research author and peer reviewer.";
+
+const socialLinks = [
+  { label: "GitHub", href: "https://github.com/BiswasApurbo", Icon: Github },
+  {
+    label: "Google Scholar",
+    href: "https://scholar.google.com/citations?user=NGmnks8AAAAJ&hl=en&oi=ao",
+    Icon: GraduationCap,
+  },
+  { label: "ORCID", href: orcidUrl, Icon: SiOrcid },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/apurbo-biswas23/",
+    Icon: Linkedin,
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/apurbobiswas.apurbo1",
+    Icon: Facebook,
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/biswas._.apurbo/",
+    Icon: Instagram,
+  },
+  { label: "Email", href: "mailto:apurbobiswas.aiub@gmail.com", Icon: Mail },
+];
 
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [showNav, setShowNav] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > lastScrollY) {
-        setShowNav(false);
-      } else {
-        setShowNav(true);
-      }
-      setLastScrollY(window.scrollY);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
-
   return (
     <html lang="en">
       <body className="bg-white text-slate-800">
 
-        {/* ================= MOBILE PROFILE (NEW) ================= */}
+        {/* ================= MOBILE PROFILE ================= */}
         <div className="md:hidden relative z-40 bg-white px-6 pt-10 pb-6 border-b border-slate-200">
           <img
             src="/profile.jpeg"
@@ -45,19 +71,11 @@ export default function RootLayout({
           </h1>
 
           <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-            CSE undergraduate building applied AI systems across vision,
-            language, forecasting, and healthcare research.
-            <br />
-            Research author and academic reviewer.
+            {intro}
           </p>
 
           <div className="flex gap-5 mt-4 text-slate-600">
-            <SocialIcon href="https://github.com/BiswasApurbo" icon={<Github size={18} />} />
-            <SocialIcon href="https://scholar.google.com/citations?user=NGmnks8AAAAJ&hl=en&oi=ao" icon={<GraduationCap size={18} />} />
-            <SocialIcon href="https://www.linkedin.com/in/apurbo-biswas23/" icon={<Linkedin size={18} />} />
-            <SocialIcon href="https://www.facebook.com/apurbobiswas.apurbo1" icon={<Facebook size={18} />} />
-            <SocialIcon href="https://www.instagram.com/biswas._.apurbo/" icon={<Instagram size={18} />} />
-            <SocialIcon href="mailto:apurbobiswas.aiub@gmail.com" icon={<Mail size={18} />} />
+            <SocialLinks size={18} />
           </div>
         </div>
 
@@ -77,10 +95,7 @@ export default function RootLayout({
               </h1>
 
               <p className="text-base text-slate-600 mt-4 leading-relaxed">
-                CSE undergraduate building applied AI systems across vision,
-                language, forecasting, and healthcare research.
-                <br />
-                Research author and academic reviewer.
+                {intro}
               </p>
             </div>
 
@@ -89,23 +104,13 @@ export default function RootLayout({
                 Connect
               </h3>
 
-              <div className="flex items-center gap-6 text-slate-600">
-                <SocialIcon href="https://github.com/BiswasApurbo" icon={<Github size={22} />} />
-                <SocialIcon href="https://scholar.google.com/citations?user=NGmnks8AAAAJ&hl=en&oi=ao" icon={<GraduationCap size={22} />} />
-                <SocialIcon href="https://www.linkedin.com/in/apurbo-biswas23/" icon={<Linkedin size={22} />} />
-                <SocialIcon href="https://www.facebook.com/apurbobiswas.apurbo1" icon={<Facebook size={22} />} />
-                <SocialIcon href="https://www.instagram.com/biswas._.apurbo/" icon={<Instagram size={22} />} />
-                <SocialIcon href="mailto:apurbobiswas.aiub@gmail.com" icon={<Mail size={22} />} />
+              <div className="flex items-center gap-4 text-slate-600">
+                <SocialLinks size={22} />
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 mt-6">
-              {[
-                ["8", "Publications"],
-                ["3", "Reviewer Roles"],
-                ["3.87", "CGPA"],
-                ["6", "Projects"],
-              ].map(([value, label]) => (
+              {siteStats.map(({ value, label }) => (
                 <div
                   key={label}
                   className="rounded-lg border border-slate-200 bg-white px-3 py-3"
@@ -122,52 +127,12 @@ export default function RootLayout({
           </aside>
 
           {/* ================= RIGHT SECTION ================= */}
-          <div className="w-full md:ml-[28%] md:w-[72%]">
+          {/* Offset matches the sidebar, which never gets narrower than 340px */}
+          <div className="w-full md:ml-[max(28%,340px)] md:w-[calc(100%-max(28%,340px))]">
 
-            {/* NAVBAR */}
-            <header
-  className={`fixed top-0 w-full md:left-[28%] md:w-[72%] px-6 md:px-8 lg:px-10 xl:px-16 py-6 md:py-8 flex justify-end items-center text-sm font-medium transition-transform duration-300 z-50 ${
-    showNav ? "translate-y-0" : "-translate-y-full"
-  }`}
->
-  {/* DESKTOP NAV */}
-  <div className="hidden md:flex max-w-full flex-wrap justify-end gap-x-4 gap-y-2 lg:gap-x-5">
-    <NavLink href="/">About</NavLink>
-    <NavLink href="/projects">Projects</NavLink>
-    <NavLink href="/publications">Publications</NavLink>
-    <NavLink href="/reviewer">Reviewer</NavLink>
-    <NavLink href="/education">Education</NavLink>
-    <NavLink href="/awards">Awards</NavLink>
-    <NavLink href="/certifications">Certifications</NavLink>
-    <NavLink href="/skills">Skills</NavLink>
-    <NavLink href="/resume">Resume</NavLink>
-    <NavLink href="/contact">Contact</NavLink>
-  </div>
+            <SiteNav />
 
-  {/* MOBILE HAMBURGER */}
-  <button
-    onClick={() => setMobileOpen(!mobileOpen)}
-    className="md:hidden"
-  >
-    {mobileOpen ? <X size={22} /> : <Menu size={22} />}
-  </button>
-</header>
-            {mobileOpen && (
-              <div className="md:hidden fixed top-16 left-0 w-full bg-white border-t border-slate-200 shadow-md flex flex-col px-6 py-4 gap-4 text-sm z-40">
-                <NavLink href="/">About</NavLink>
-                <NavLink href="/projects">Projects</NavLink>
-                <NavLink href="/publications">Publications</NavLink>
-                <NavLink href="/reviewer">Reviewer</NavLink>
-                <NavLink href="/education">Education</NavLink>
-                <NavLink href="/awards">Awards</NavLink>
-                <NavLink href="/certifications">Certifications</NavLink>
-                <NavLink href="/skills">Skills</NavLink>
-                <NavLink href="/resume">Resume</NavLink>
-                <NavLink href="/contact">Contact</NavLink>
-              </div>
-            )}
-
-            <main className="px-6 md:px-24 pt-24 md:pt-32 pb-24 min-h-screen">
+            <main className="px-6 md:px-10 xl:px-24 pt-24 md:pt-32 pb-24 min-h-screen">
               {children}
             </main>
 
@@ -182,31 +147,17 @@ export default function RootLayout({
 
 /* COMPONENTS */
 
-function NavLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <Link
-      href={href}
-      className="text-slate-700 hover:text-black transition duration-200"
-    >
-      {children}
-    </Link>
-  );
-}
-
-function SocialIcon({
-  href,
-  icon,
-}: {
-  href: string;
-  icon: React.ReactNode;
-}) {
-  return (
+function SocialLinks({ size }: { size: number }) {
+  return socialLinks.map(({ label, href, Icon }) => (
     <a
+      key={label}
       href={href}
       target="_blank"
+      rel="noopener noreferrer"
+      aria-label={label}
       className="hover:text-black transition duration-200 hover:scale-105"
     >
-      {icon}
+      <Icon size={size} />
     </a>
-  );
+  ));
 }

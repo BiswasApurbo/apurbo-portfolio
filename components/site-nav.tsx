@@ -1,0 +1,82 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
+
+const navLinks = [
+  { href: "/", label: "About" },
+  { href: "/experience", label: "Experience" },
+  { href: "/projects", label: "Projects" },
+  { href: "/publications", label: "Publications" },
+  { href: "/reviewer", label: "Reviewer" },
+  { href: "/education", label: "Education" },
+  { href: "/awards", label: "Awards" },
+  { href: "/certifications", label: "Certifications" },
+  { href: "/skills", label: "Skills" },
+  { href: "/resume", label: "Resume" },
+  { href: "/contact", label: "Contact" },
+];
+
+export default function SiteNav() {
+  const [showNav, setShowNav] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > lastScrollY) {
+        setShowNav(false);
+      } else {
+        setShowNav(true);
+      }
+      setLastScrollY(window.scrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
+
+  return (
+    <>
+      <header
+        className={`fixed top-0 right-0 w-full md:w-[calc(100%-max(28%,340px))] px-6 md:px-8 lg:px-10 xl:px-16 py-6 md:py-8 flex justify-end items-center text-sm font-medium transition-transform duration-300 z-50 ${
+          showNav ? "translate-y-0" : "-translate-y-full"
+        }`}
+      >
+        {/* DESKTOP NAV */}
+        <div className="hidden md:flex max-w-full flex-wrap justify-end gap-x-4 gap-y-2 lg:gap-x-5">
+          <NavLinks />
+        </div>
+
+        {/* MOBILE HAMBURGER */}
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          className="md:hidden"
+        >
+          {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </header>
+
+      {mobileOpen && (
+        <div className="md:hidden fixed top-16 left-0 w-full bg-white border-t border-slate-200 shadow-md flex flex-col px-6 py-4 gap-4 text-sm z-40">
+          <NavLinks />
+        </div>
+      )}
+    </>
+  );
+}
+
+function NavLinks() {
+  return navLinks.map(({ href, label }) => (
+    <Link
+      key={href}
+      href={href}
+      className="text-slate-700 hover:text-black transition duration-200"
+    >
+      {label}
+    </Link>
+  ));
+}
