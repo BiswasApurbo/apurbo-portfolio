@@ -7,9 +7,12 @@ import { publications } from "@/lib/portfolio-data";
 
 const filters = [
   "All",
+  "Published",
+  "Accepted",
   "Journal",
   "Conference",
   "Book Chapter",
+  "Dataset",
   "Deep Learning",
   "LLMs",
   "Healthcare AI",
@@ -28,6 +31,7 @@ export default function PublicationsPage() {
 
     return publications.filter(
       (publication) =>
+        publication.status === activeFilter ||
         publication.type === activeFilter ||
         publication.tags.includes(activeFilter)
     );
@@ -44,9 +48,8 @@ export default function PublicationsPage() {
       >
         <h2 className="text-2xl font-semibold">Publications</h2>
         <p className="text-slate-600 leading-relaxed mt-4 max-w-3xl">
-          Eight research outputs spanning deep learning, multimodal AI,
-          healthcare NLP, medical imaging, traffic risk prediction, forecasting,
-          and cybersecurity.
+          Published and accepted work in medical imaging, explainable AI,
+          language models, computer vision, forecasting and cybersecurity.
         </p>
       </motion.div>
 
@@ -89,15 +92,24 @@ export default function PublicationsPage() {
                 <span className="rounded-md bg-slate-100 px-2 py-1 text-xs font-medium text-slate-700">
                   {publication.type}
                 </span>
+                <span
+                  className={`rounded-md border px-2 py-1 text-xs font-medium ${
+                    publication.status === "Published"
+                      ? "border-emerald-200 text-emerald-700"
+                      : "border-slate-300 text-slate-600"
+                  }`}
+                >
+                  {publication.status}
+                </span>
                 <span className="text-xs font-medium text-slate-500">
                   {publication.year}
                 </span>
               </div>
 
               <h3 className="text-lg font-semibold leading-snug">
-                {publication.href ? (
+                {publication.doi ? (
                   <a
-                    href={publication.href}
+                    href={`https://doi.org/${publication.doi}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 hover:text-slate-950 transition group"
@@ -111,8 +123,16 @@ export default function PublicationsPage() {
               </h3>
 
               <p className="text-sm text-slate-500 mt-2">
-                {publication.venue} / {publication.publisher}
+                {[publication.venue, publication.publisher]
+                  .filter(Boolean)
+                  .join(" / ")}
               </p>
+
+              {publication.doi && (
+                <p className="text-xs text-slate-500 mt-1 break-all">
+                  DOI: {publication.doi}
+                </p>
+              )}
 
               <div className="flex flex-wrap gap-2 mt-5">
                 {publication.tags.map((tag) => (

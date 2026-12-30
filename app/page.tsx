@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, Layers3, ShieldCheck } from "lucide-react";
+import ProjectImage from "@/components/project-image";
 import { projects, publications } from "@/lib/portfolio-data";
 
 const sections = [
   {
     title: "Research Focus",
     content:
-      "I am an undergraduate researcher working at the intersection of Machine Learning, Deep Learning, and applied Artificial Intelligence. My core interest lies in building systems that are high-performing in experiments while remaining stable and adaptable in real-world environments.",
+      "I am an ML Engineer at Robo Tech Valley and a Computer Science and Engineering graduate of AIUB. My research is in machine learning for medical imaging, with a focus on explainable models that stay reliable outside the lab.",
   },
   {
     title: "Engineering Approach",
@@ -24,7 +25,7 @@ const sections = [
   {
     title: "Long-Term Vision",
     content:
-      "My long-term objective is to contribute to advanced intelligent systems research while bridging the gap between theoretical AI development and high-impact industrial applications.",
+      "I am seeking a fully funded, thesis-based Master's in Computer Science, AI or Machine Learning, as the next step towards an academic career in teaching and research.",
   },
 ];
 
@@ -61,7 +62,7 @@ export default function AboutPage() {
         About
       </motion.h2>
 
-      <div className="grid md:grid-cols-2 gap-12 items-start">
+      <div className="grid lg:grid-cols-2 gap-12 items-start">
         <div className="space-y-12">
           {sections.map((section, index) => (
             <motion.div
@@ -105,7 +106,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-5">
+        <div className="grid lg:grid-cols-3 gap-5">
           {pathways.map((item, index) => (
             <motion.div
               key={item.title}
@@ -148,7 +149,9 @@ export default function AboutPage() {
                   {publication.title}
                 </h3>
                 <p className="text-sm text-slate-500 mt-2">
-                  {publication.venue} / {publication.publisher} / {publication.year}
+                  {[publication.venue, publication.publisher, publication.year]
+                    .filter(Boolean)
+                    .join(" / ")}
                 </p>
               </div>
             ))}
@@ -164,10 +167,10 @@ export default function AboutPage() {
                 href={`/projects/${project.slug}`}
                 className="group flex gap-4 rounded-lg border border-slate-200 bg-white p-4 shadow-sm hover:shadow-md transition"
               >
-                <img
-                  src={project.img}
-                  alt={project.title}
-                  className="h-20 w-24 rounded-md object-cover"
+                <ProjectImage
+                  project={project}
+                  compact
+                  className="h-20 w-24 shrink-0 rounded-md object-cover"
                 />
                 <div>
                   <p className="text-xs font-medium text-slate-500">

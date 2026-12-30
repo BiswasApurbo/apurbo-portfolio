@@ -1,10 +1,3 @@
-export const impactStats = [
-  { label: "Publications", value: "8", detail: "Journal, conference papers, and book chapter" },
-  { label: "Reviewer Roles", value: "3", detail: "IEEE Access, PLOS ONE, IGI Global" },
-  { label: "Academic CGPA", value: "3.87", detail: "BSc in CSE, AIUB" },
-  { label: "Applied Projects", value: "6", detail: "Vision, forecasting, transport, systems" },
-];
-
 export const focusAreas = [
   "Computer Vision",
   "NLP and LLMs",
@@ -14,32 +7,109 @@ export const focusAreas = [
   "Cybersecurity",
 ];
 
-export const publications = [
+export type Publication = {
+  title: string;
+  venue: string;
+  publisher?: string;
+  year: string;
+  type: "Journal" | "Conference" | "Book Chapter" | "Dataset";
+  status: "Published" | "Accepted";
+  tags: string[];
+  doi?: string;
+};
+
+export const publications: Publication[] = [
   {
     title:
-      "An Interpretable Deep Learning Approach for Breast Cancer Classification and Tumor Localization from Histopathological Images",
+      "An interpretable deep learning approach for breast cancer classification and tumor localization from histopathological images",
     venue: "Results in Engineering",
     publisher: "Elsevier (Q1)",
     year: "2026",
     type: "Journal",
+    status: "Published",
     tags: ["Medical Imaging", "Deep Learning", "Explainable AI", "Computer Vision"],
-    href: "https://www.sciencedirect.com/science/article/pii/S2590123026031282",
+    doi: "10.1016/j.rineng.2026.112107",
   },
   {
     title:
-      "Industry 5.0-Driven Deep Learning Framework for Long-Term Global CO2 Emission Forecasting",
+      "A Hybrid Deep Learning Framework for Real-Time Traffic Risk Prediction and Safety Enforcement",
+    venue: "IEEE QPAIN 2026",
+    publisher: "Chattogram, Bangladesh",
+    year: "2026",
+    type: "Conference",
+    status: "Published",
+    tags: ["Deep Learning", "Traffic AI", "Risk Prediction"],
+    doi: "10.1109/QPAIN69676.2026.11546619",
+  },
+  {
+    title:
+      "Domain-Specific NLP for Personalized Radiation Treatment Pathways with LLM Fine-Tuning",
+    venue: "IEEE WIECON-ECE 2025",
+    publisher: "Cox's Bazar, Bangladesh",
+    year: "2025",
+    type: "Conference",
+    status: "Published",
+    tags: ["Healthcare AI", "NLP", "LLMs"],
+    doi: "10.1109/WIECON-ECE69386.2025.11526388",
+  },
+  {
+    title:
+      "Securing the Future: Enhancing Cybersecurity and Resilience in Digital and Software Supply Chains",
+    venue: 'Chapter in "AI-Driven Cybersecurity Systems, Applications, and Resilient Infrastructure"',
+    publisher: "IGI Global",
+    year: "2026",
+    type: "Book Chapter",
+    status: "Published",
+    tags: ["Cybersecurity", "Supply Chain", "Applied AI"],
+    doi: "10.4018/979-8-2600-1608-4.ch008",
+  },
+  {
+    title:
+      "Curated Skin Disease Dataset for Ringworm, Scabies, and Normal Human Skin Classification",
+    venue: "figshare",
+    year: "2026",
+    type: "Dataset",
+    status: "Published",
+    tags: ["Healthcare AI", "Skin Disease", "Classification"],
+    doi: "10.6084/m9.figshare.33084632",
+  },
+  {
+    title:
+      "Prediction and Candidate Prioritization for Kidney Transplant Allocation Using Machine Learning",
+    venue: "ICEFronT 2026",
+    year: "2026",
+    type: "Conference",
+    status: "Accepted",
+    tags: ["Healthcare AI", "Machine Learning", "Kidney Transplant"],
+  },
+  {
+    title:
+      "Industry 5.0-Driven Deep Learning Framework for Long-Term Global CO₂ Emission Forecasting",
     venue: "ECCT 2026",
     publisher: "ACSR (Springer Nature)",
     year: "2026",
     type: "Conference",
+    status: "Accepted",
     tags: ["Deep Learning", "Forecasting", "Sustainability"],
   },
   {
-    title: "Few-Shot Multimodal Instruction Tuning for Vision-Language Models",
+    title:
+      "End-to-End Deep Learning Framework for Kidney MRI Segmentation and Explainable CKD Detection Using Transfer Learning",
+    venue: "ECCT 2026",
+    publisher: "ACSR (Springer Nature)",
+    year: "2026",
+    type: "Conference",
+    status: "Accepted",
+    tags: ["Medical Imaging", "Transfer Learning", "Explainable AI"],
+  },
+  {
+    title:
+      "Few-Shot Multimodal Instruction Tuning for Vision-Language Models",
     venue: "ECCT 2026",
     publisher: "Taylor & Francis",
     year: "2026",
     type: "Conference",
+    status: "Accepted",
     tags: ["Multimodal AI", "LLMs", "Vision-Language"],
   },
   {
@@ -49,49 +119,59 @@ export const publications = [
     publisher: "Taylor & Francis",
     year: "2026",
     type: "Conference",
+    status: "Accepted",
     tags: ["Healthcare AI", "LLMs", "Trustworthy AI"],
   },
   {
     title:
-      "End-to-End Deep Learning Framework for Kidney MRI Segmentation and Explainable CKD Detection Using Transfer Learning",
-    venue: "ECCT 2026",
-    publisher: "ACSR (Springer Nature)",
+      "From Laboratory to Field: Improving Rice Disease Diagnosis with Attention-Consistent Vision Transformers",
+    venue: "13th ICIEV 2026",
     year: "2026",
     type: "Conference",
-    tags: ["Medical Imaging", "Transfer Learning", "Explainable AI"],
+    status: "Accepted",
+    tags: ["Computer Vision", "Vision Transformers", "Rice Disease"],
   },
   {
     title:
-      "A Hybrid Deep Learning Framework for Real-Time Traffic Risk Prediction",
-    venue: "IEEE QPAIN 2026",
-    publisher: "Chittagong, Bangladesh",
+      "Beyond Object Size: A Controlled Study of Shape Representation Learnability in Instance Segmentation",
+    venue: "13th ICIEV 2026",
     year: "2026",
     type: "Conference",
-    tags: ["Deep Learning", "Traffic AI", "Risk Prediction"],
-    href: "https://ieeexplore.ieee.org/abstract/document/11546619",
+    status: "Accepted",
+    tags: ["Computer Vision", "Instance Segmentation"],
   },
   {
     title:
-      "Domain-Specific NLP for Personalized Radiation Treatment Pathways with LLM Fine-Tuning",
-    venue: "IEEE WIECON-ECE 2025",
-    publisher: "Cox's Bazar, Bangladesh",
-    year: "2025",
+      "Interpretable XGBoost-Based Approach for Early PCOS Diagnosis with Repeated Stratified Cross-Validation and SHAP Explainability",
+    venue: "IEEE STI 2026",
+    publisher: "Dhaka, Bangladesh",
+    year: "2026",
     type: "Conference",
-    tags: ["Healthcare AI", "NLP", "LLMs"],
-    href: "https://ieeexplore.ieee.org/abstract/document/11526388",
-  },
-  {
-    title: "Securing the Future: Enhancing Cybersecurity in Supply Chains",
-    venue: "Book Chapter",
-    publisher: "IGI Global",
-    year: "2025",
-    type: "Book Chapter",
-    tags: ["Cybersecurity", "Supply Chain", "Applied AI"],
-    href: "https://www.igi-global.com/chapter/securing-the-future/411695",
+    status: "Accepted",
+    tags: ["Healthcare AI", "Explainable AI", "XGBoost"],
   },
 ];
 
-export const projects = [
+export type Project = {
+  title: string;
+  slug: string;
+  /** Leave out when there is no screenshot; ProjectImage shows a placeholder. */
+  img?: string;
+  domain: string;
+  year?: string;
+  summary: string;
+  pipeline: string[];
+};
+
+export const projects: Project[] = [
+  {
+    title: "BrainTumorAI V1",
+    slug: "brain-tumor-ai",
+    domain: "Medical Imaging",
+    year: "2026",
+    summary: "AI-based brain-tumour segmentation platform for MRI.",
+    pipeline: ["MRI Scan", "Preprocessing", "Segmentation", "3D View & Report"],
+  },
   {
     title: "VirtualMouse-AI",
     slug: "virtual-mouse",
@@ -142,13 +222,25 @@ export const projects = [
   },
 ];
 
-export const reviewers = [
+export const orcidUrl = "https://orcid.org/0009-0004-8923-5777";
+
+export type Reviewer = {
+  name: string;
+  role: string;
+  detail: string;
+  href?: string;
+  /** Public record of completed reviews. */
+  record?: { label: string; href: string };
+};
+
+export const reviewers: Reviewer[] = [
   {
     name: "IEEE Access",
     role: "Journal Reviewer",
     detail:
       "Assessed novelty, technical rigor, experimental validation, and reproducibility of AI-driven research.",
     href: "https://drive.google.com/drive/folders/16DryrTHQdm_0CUdq2gAPynleDBPF6XUF?usp=drive_link",
+    record: { label: "18 reviews recorded on ORCID", href: orcidUrl },
   },
   {
     name: "PLOS ONE",
@@ -163,4 +255,15 @@ export const reviewers = [
     detail:
       "Evaluated scholarly chapters in emerging technologies, cybersecurity, and applied artificial intelligence systems.",
   },
+];
+
+/** Sidebar numbers, counted from the lists above so they stay up to date. */
+export const siteStats = [
+  {
+    label: "Published & Accepted",
+    value: String(publications.filter(({ type }) => type !== "Dataset").length),
+  },
+  { label: "Reviewer Roles", value: String(reviewers.length) },
+  { label: "CGPA", value: "3.87" },
+  { label: "Projects", value: String(projects.length) },
 ];
