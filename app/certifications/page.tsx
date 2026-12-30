@@ -30,6 +30,13 @@ export default function CertificationsPage() {
         />
 
         <ImageCertificate
+          title="ECCT 2026 Conference Presenter"
+          subtitle="International Conference on Electrical, Computer and Communication Technologies"
+          image="/certifications/ecct.webp"
+          onClick={setSelectedImage}
+        />
+
+        <ImageCertificate
           title="WIECON-ECE Conference Presenter"
           subtitle="IEEE International Conference"
           image="/certifications/wiecon.webp"
