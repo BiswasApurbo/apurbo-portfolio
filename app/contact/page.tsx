@@ -97,14 +97,14 @@ export default function ContactPage() {
 
           <motion.a
             whileHover={{ scale: 1.02 }}
-            href="https://wa.me/8801713929165"
+            href="https://wa.me/8801812316063"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-4 hover:text-black transition"
           >
             <FaWhatsapp size={20} className="text-green-600" />
             <span className="hover:underline">
-              01713929165
+              +880 1812-316063
             </span>
           </motion.a>
 
