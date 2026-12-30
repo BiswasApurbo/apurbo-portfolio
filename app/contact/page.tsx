@@ -53,20 +53,14 @@ export default function ContactPage() {
         className="space-y-5 text-slate-600 mb-16 leading-relaxed"
       >
         <p>
-          I’m open to collaborations in Machine Learning, Deep Learning,
-          Computer Vision, and NLP. If you&apos;re working on impactful AI research
-          or innovative projects, I’d be glad to connect.
+          I am open to collaborations in machine learning, medical imaging,
+          computer vision and NLP.
         </p>
 
         <p>
           I am currently seeking fully funded, thesis-based Master&apos;s
           opportunities in Computer Science, AI and Machine Learning, and I
           welcome contact from prospective supervisors.
-        </p>
-
-        <p className="text-sm text-slate-500">
-          I try to respond to serious inquiries, though I may not be able to
-          provide individual technical troubleshooting via email.
         </p>
       </motion.div>
 

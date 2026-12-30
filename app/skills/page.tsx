@@ -16,8 +16,10 @@ import {
   SiGithub,
   SiLatex,
   SiJupyter,
+  SiFastapi,
+  SiPlotly,
 } from "react-icons/si";
-import { FaDatabase, FaJava, FaRegLightbulb } from "react-icons/fa";
+import { FaBrain, FaDatabase, FaJava, FaRegLightbulb } from "react-icons/fa";
 import { TbBrandCSharp } from "react-icons/tb";
 import { VscVscode } from "react-icons/vsc";
 
@@ -55,6 +57,7 @@ export default function SkillsPage() {
         {/* ================= AI DOMAINS ================= */}
         <Section title="AI Domains">
           <Skill icon={<SiOpencv />} label="Computer Vision" />
+          <Skill icon={<FaBrain />} label="Medical Imaging" />
           <Skill icon={<SiPython />} label="Natural Language Processing" />
           <Skill icon={<SiPython />} label="Predictive Modeling" />
           <Skill icon={<SiOpencv />} label="Real-Time Vision Systems" />
@@ -77,6 +80,8 @@ export default function SkillsPage() {
           <Skill icon={<SiLatex />} label="LaTeX" />
           <Skill icon={<SiJupyter />} label="Jupyter Notebook" />
           <Skill icon={<VscVscode />} label="VS Code" />
+          <Skill icon={<SiFastapi />} label="FastAPI" />
+          <Skill icon={<SiPlotly />} label="Plotly" />
         </Section>
 
       </div>

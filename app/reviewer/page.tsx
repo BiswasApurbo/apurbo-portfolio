@@ -22,7 +22,7 @@ export default function ReviewerPage() {
         </p>
       </motion.div>
 
-      <div className="grid lg:grid-cols-3 gap-5 mb-14">
+      <div className="grid lg:grid-cols-3 gap-5">
         {reviewers.map((reviewer, index) => (
           <motion.div
             key={reviewer.name}
@@ -74,31 +74,6 @@ export default function ReviewerPage() {
           </motion.div>
         ))}
       </div>
-
-      <motion.section
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-        className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm"
-      >
-        <h3 className="text-lg font-semibold">Review Lens</h3>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
-          {[
-            "Novelty",
-            "Technical rigor",
-            "Experimental validation",
-            "Reproducibility",
-          ].map((item) => (
-            <div
-              key={item}
-              className="rounded-md border border-slate-200 px-3 py-3 text-sm font-medium text-slate-700"
-            >
-              {item}
-            </div>
-          ))}
-        </div>
-      </motion.section>
     </div>
   );
 }

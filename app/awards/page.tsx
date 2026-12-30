@@ -4,12 +4,9 @@ import { motion } from "framer-motion";
 
 const awards: { semester: string; text: string; img?: string }[] = [
   {
-    semester: "Fall 2025–2026",
-    text: "Awarded for outstanding academic performance during the Fall 2025–2026 semester.",
-  },
-  {
-    semester: "Spring 2024–2025",
-    text: "Awarded for outstanding academic performance during the Spring 2024–2025 semester.",
+    semester: "Spring 2023–2024",
+    text: "Recognized for academic distinction and strong analytical performance during the Spring 2023–2024 semester.",
+    img: "/awards/deans-spring-2023.webp",
   },
   {
     semester: "Fall 2024–2025",
@@ -17,9 +14,12 @@ const awards: { semester: string; text: string; img?: string }[] = [
     img: "/awards/deans-fall-2024.webp",
   },
   {
-    semester: "Spring 2023–2024",
-    text: "Recognized for academic distinction and strong analytical performance during the Spring 2023–2024 semester.",
-    img: "/awards/deans-spring-2023.webp",
+    semester: "Spring 2024–2025",
+    text: "Awarded for outstanding academic performance during the Spring 2024–2025 semester.",
+  },
+  {
+    semester: "Fall 2025–2026",
+    text: "Awarded for outstanding academic performance during the Fall 2025–2026 semester.",
   },
 ];
 

@@ -14,10 +14,6 @@ export default function ResumePage() {
         className="mb-10"
       >
         <h2 className="text-2xl font-semibold">Resume</h2>
-        <p className="text-slate-600 leading-relaxed mt-4 max-w-3xl">
-          A compact view of my academic background, research output, reviewer
-          service, technical strengths, and applied AI project experience.
-        </p>
       </motion.div>
 
       <motion.section
@@ -33,10 +29,6 @@ export default function ResumePage() {
           </div>
 
           <h3 className="text-lg font-semibold">Europass CV</h3>
-          <p className="text-sm text-slate-600 leading-relaxed mt-3">
-            One-page Europass CV covering education, work experience,
-            publications, projects, awards and skills.
-          </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <motion.a

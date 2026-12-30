@@ -5,12 +5,12 @@ import { motion } from "framer-motion";
 const experience = [
   {
     role: "ML Engineer",
-    organisation: "Robo Tech Valley",
+    organisation: "Robo Tech Valley, Bangladesh",
     dates: "October 2026 – Present",
   },
   {
     role: "AI/ML Intern",
-    organisation: "Robo Tech Valley",
+    organisation: "Robo Tech Valley, Bangladesh",
     dates: "May 2026 – August 2026",
   },
   {
