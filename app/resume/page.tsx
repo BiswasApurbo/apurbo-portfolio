@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Download, FileText } from "lucide-react";
+import { Download, ExternalLink, FileText } from "lucide-react";
 
 export default function ResumePage() {
   return (
@@ -32,21 +32,34 @@ export default function ResumePage() {
             <FileText size={18} />
           </div>
 
-          <h3 className="text-lg font-semibold">Current Resume Snapshot</h3>
+          <h3 className="text-lg font-semibold">Europass CV</h3>
           <p className="text-sm text-slate-600 leading-relaxed mt-3">
-            Updated with 8 publications, reviewer experience, academic
-            record, project experience, and technical skills.
+            One-page Europass CV covering education, work experience,
+            publications, projects, awards and skills.
           </p>
 
-          <motion.a
-            href="/Resume.pdf"
-            download
-            whileHover={{ y: -2 }}
-            className="mt-6 inline-flex items-center gap-2 rounded-lg bg-slate-950 px-5 py-3 text-sm font-medium text-white hover:bg-slate-800 transition"
-          >
-            <Download size={16} />
-            Download PDF
-          </motion.a>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <motion.a
+              href="/Resume.pdf"
+              download="Apurbo_Biswas_Europass_CV.pdf"
+              whileHover={{ y: -2 }}
+              className="inline-flex items-center gap-2 rounded-lg bg-slate-950 px-5 py-3 text-sm font-medium text-white hover:bg-slate-800 transition"
+            >
+              <Download size={16} />
+              Download PDF
+            </motion.a>
+
+            <motion.a
+              href="/Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ y: -2 }}
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-5 py-3 text-sm font-medium text-slate-700 hover:border-slate-950 transition"
+            >
+              <ExternalLink size={16} />
+              Open in new tab
+            </motion.a>
+          </div>
         </div>
       </motion.section>
 
