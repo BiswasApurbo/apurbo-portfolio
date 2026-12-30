@@ -25,12 +25,11 @@ export default function SiteNav() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > lastScrollY) {
-        setShowNav(false);
-      } else {
-        setShowNav(true);
-      }
-      setLastScrollY(window.scrollY);
+      // Safari reports negative values while bouncing at the top of the page;
+      // without the clamp, settling back to 0 looks like scrolling down.
+      const scrollY = Math.max(window.scrollY, 0);
+      setShowNav(scrollY <= lastScrollY);
+      setLastScrollY(scrollY);
     };
 
     window.addEventListener("scroll", handleScroll);
